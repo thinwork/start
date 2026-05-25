@@ -85,7 +85,7 @@ sudo ufw allow 8080/tcp
 # Uninstall shelhost Feitos em docker 
 # sudo docker stop $(sudo docker ps -aq) && sudo docker rm -f $( sudo docker ps -aq)  && sudo docker container prune --force && sudo docker image prune --all --force && sudo docker volume prune --all --force && sudo docker system prune --all --volumes --force
 
-# lazydocker
+# lazydocker   -- exec (rum) = $HOME/.local/bin/lazydocker
 curl https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash
 
 # ctop
