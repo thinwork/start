@@ -35,7 +35,7 @@
 | Script | Para quê | Executar como |
 |---|---|---|
 | [`ubuntu.sh`](ubuntu.sh) | Estação ou servidor de desenvolvimento: ferramentas de terminal, locale pt-BR, fuso, prompt e utilitários Docker. | `sudo` |
-| [`vpsubuntu24.sh`](vpsubuntu24.sh) | VPS que vai receber o **aaPanel** com servidor de e-mail: limpa conflitos e ajusta sistema e kernel. | `sudo` |
+| [`vpsubuntu24.sh`](vpsubuntu24.sh) | VPS que vai receber o **aaPanel** com servidor de e-mail: limpa conflitos, ajusta kernel e firewall. | `sudo` |
 | [`setup-zsh.sh`](setup-zsh.sh) | Zsh + Oh My Zsh + Powerlevel10k + plugins. Idempotente. | seu usuário (sem `sudo`) |
 | [`jobstart.sh`](jobstart.sh) | Agendadores em `/etc/cron.*` (de 1 minuto a mensal e por dia da semana). | `sudo` |
 
@@ -89,13 +89,14 @@ curl -fsSL https://raw.githubusercontent.com/thinwrok/start/main/jobstart.sh | s
 ### `vpsubuntu24.sh`: VPS para aaPanel e e-mail
 
 > [!CAUTION]
-> Este script **remove** Apache, Nginx, MySQL/MariaDB, PHP, Postfix, Exim, Sendmail e Dovecot instalados pelo sistema. Use em uma VPS recém-criada, nunca em um servidor que já está em uso.
+> Este script **remove** Apache, Nginx, MySQL/MariaDB, PHP, Postfix, Exim, Sendmail e Dovecot instalados pelo sistema e **reinicia o UFW** com regras novas. Use em uma VPS recém-criada, nunca em um servidor que já está em uso.
 
 - Confere se é Ubuntu, se roda como root e avisa se há menos de 1 GB de RAM ou 10 GB de disco.
 - Atualiza o sistema, remove os conflitos acima e instala utilitários, `ufw`, `fail2ban` e `unattended-upgrades`.
 - Configura locale pt-BR, fuso de São Paulo, ajustes de kernel (`sysctl`) e limites de arquivos abertos.
-- Confere o hostname (FQDN), importante para o servidor de e-mail.
-- **Firewall:** o script traz uma função de UFW pronta (entrada bloqueada por padrão; libera SSH 22, HTTP/HTTPS 80/443, aaPanel 8888, FTP 21 e 39000-40000 e e-mail 25, 465, 587, 110, 995, 143, 993), mas a versão atual **não a executa**. Configure o firewall pelo aaPanel ou com os passos de [Segurança](#segurança-básica-para-uma-vps).
+- Liga o firewall com entrada bloqueada por padrão e libera: SSH (22 e a porta configurada no `sshd`, se for outra), HTTP/HTTPS (80/443), aaPanel (8888), FTP (21 e 39000-40000) e e-mail (25, 465, 587, 110, 995, 143, 993).
+- Testa a saída pela porta 25 (muitos provedores bloqueiam) e confere o hostname (FQDN), importantes para o servidor de e-mail.
+- Grava o log em `/var/log/vpsubuntu24.log`.
 - Com `--install-aapanel`, baixa e executa o instalador oficial do aaPanel.
 
 ### `setup-zsh.sh`: shell moderno
