@@ -17,11 +17,14 @@
 
 # Recursos
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y sudo curl wget nano htop mc tar rpm zip unzip git jq dialog openssl tmux fish rsync iputils-ping cpu-checker neofetch tilde lfm glances tcpdump wireshark ncdu btop
+sudo apt install -y sudo curl wget nano htop mc tar rpm zip unzip git jq dialog openssl tmux fish rsync iputils-ping cpu-checker tilde lfm glances tcpdump ncdu btop 
 sudo apt install -y apt-utils
 sudo apt install -y apache2-utils
 sudo apt install -y swaks
 
+# Verificar Hardware
+# sudo apt install -y cpu-x
+# " lscpu "  ,  " / cat /proc/cpuinfo " , " sensors "
 
 # Programação 
 cd /	
@@ -85,8 +88,9 @@ sudo ufw allow 8080/tcp
 # Uninstall shelhost Feitos em docker 
 # sudo docker stop $(sudo docker ps -aq) && sudo docker rm -f $( sudo docker ps -aq)  && sudo docker container prune --force && sudo docker image prune --all --force && sudo docker volume prune --all --force && sudo docker system prune --all --volumes --force
 
-# lazydocker   -- exec (rum) = $HOME/.local/bin/lazydocker
+# lazydocker -- muito bom
 curl https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash
+# $HOME/.local/bin/lazydocker
 
 # ctop
 sudo wget https://github.com/bcicen/ctop/releases/download/v0.7.7/ctop-0.7.7-linux-amd64 -O /usr/local/bin/ctop

@@ -2,35 +2,18 @@
 # =================================================================================================
 # Thinwork - ti@thinwork.com.br - Devops - Tecnologia - Consultoria - Desenvolvimento
 #
-# Ubuntu 24.XX - Provisionamento inicial de servidor Ubuntu 24 - ( Junior / Lucas  )
-# Compatível:   Ubuntu 24.04 LTS (Noble Numbat)
-# 
+# vpsubuntu24.sh - Provisionamento de VPS Ubuntu 24.04 LTS para receber:  ( Junior / Lucas )
+#                    - aaPanel (painel de hospedagem)
+#                    - Mail Server (Postfix + Dovecot + rspamd) via aaPanel
+#   Remove conflitos (Apache/Nginx/PHP/MySQL/Postfix nativos), instala utilitários,
+#   configura locale pt_BR, timezone São Paulo, kernel, limites e firewall (UFW).
+#
+# Compatível:   Ubuntu 24.04 LTS (Noble Numbat). Use em VPS recém-criada.
+#
 # curl -fsSL https://raw.githubusercontent.com/thinwrok/start/main/vpsubuntu24.sh | sudo bash
-# wget -qO-  https://raw.githubusercontent.com/thinwrok/start/main/vpsubuntu24.sh| sudo bash
-# curl -fsSL https://thinwork.com.br/dev/vpsubuntu24.sh | sudo bash
-#
-#       +---------------------------------------------------------------+
-#       | Procedimento Apos Install ISO padrao - Ubuntu 24 Server LTS   |
-#       +---------------------------------------------------------------+
-#
-#                    ** Uso em ( Servidor / VPS ) Interno **
-#              Sem regras de segurança para máquinas expostas à web 
+# curl -fsSL https://raw.githubusercontent.com/thinwrok/start/main/vpsubuntu24.sh | sudo bash -s -- --install-aapanel
+# sudo ./vpsubuntu24.sh [--install-aapanel]
 # ==================================================================================================
-set -Eeuo pipefail
-IFS=$'\n\t'
-
-#!/usr/bin/env bash
-#===============================================================================
-# Nome:         setup-ubuntu-aapanel.sh
-# Descrição:    Provisionamento de VPS Ubuntu 24.04 LTS para receber:
-#                 - aaPanel (painel de hospedagem)
-#                 - Mail Server (Postfix + Dovecot + rspamd) via aaPanel
-#               Faz hardening básico, locale pt_BR, timezone São Paulo,
-#               instala utilitários, libera portas no UFW e remove
-#               conflitos conhecidos (Apache/Nginx/PHP/MySQL/Postfix nativos).
-# Compatível:   Ubuntu 24.04 LTS (Noble Numbat)
-# Uso:          sudo ./setup-ubuntu-aapanel.sh [--install-aapanel]
-#===============================================================================
 
 set -Eeuo pipefail
 IFS=$'\n\t'
@@ -38,8 +21,8 @@ IFS=$'\n\t'
 #-------------------------------------------------------------------------------
 # Variáveis globais
 #-------------------------------------------------------------------------------
-readonly SCRIPT_NAME="$(basename "$0")"
-readonly LOG_FILE="/var/log/${SCRIPT_NAME%.sh}.log"
+readonly SCRIPT_NAME="vpsubuntu24.sh"
+readonly LOG_FILE="/var/log/vpsubuntu24.log"
 readonly TZ_REGION="America/Sao_Paulo"
 readonly LOCALE_BR="pt_BR.UTF-8"
 readonly AAPANEL_INSTALL_URL="https://www.aapanel.com/script/install_panel_en.sh"
@@ -86,8 +69,8 @@ check_resources() {
     disk_gb=$(df -BG --output=avail / | tail -1 | tr -dc '0-9')
 
     log "Recursos: ${mem_mb} MB RAM, ${disk_gb} GB livres em /"
-    [[ $mem_mb -lt 1024 ]] && warn "RAM < 1GB. Mail Server (rspamd) pode ficar pesado."
-    [[ $disk_gb -lt 10 ]]  && warn "Disco < 10GB. aaPanel + mail exige espaço."
+    if (( mem_mb < 1024 )); then warn "RAM < 1GB. Mail Server (rspamd) pode ficar pesado."; fi
+    if (( disk_gb < 10 )); then warn "Disco < 10GB. aaPanel + mail exige espaço."; fi
 }
 
 #-------------------------------------------------------------------------------
@@ -115,7 +98,7 @@ remove_conflicts() {
         dovecot-core dovecot-imapd dovecot-pop3d
     )
     for pkg in "${conflicts[@]}"; do
-        if dpkg -l | awk '{print $2}' | grep -qx "$pkg"; then
+        if [[ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true)" == "install ok installed" ]]; then
             log "  → removendo $pkg"
             systemctl stop "$pkg" 2>/dev/null || true
             systemctl disable "$pkg" 2>/dev/null || true
@@ -240,8 +223,12 @@ configure_firewall() {
     ufw default deny incoming
     ufw default allow outgoing
 
-    # SSH (essencial — evita lock-out)
+    # SSH (essencial — evita lock-out): 22 e a porta configurada no sshd, se for outra
     ufw allow 22/tcp comment 'SSH'
+    local ssh_port
+    for ssh_port in $(sshd -T 2>/dev/null | awk '/^port /{print $2}' || true); do
+        [[ "$ssh_port" == "22" ]] || ufw allow "${ssh_port}/tcp" comment 'SSH'
+    done
 
     # Web (aaPanel publica sites)
     ufw allow 80/tcp  comment 'HTTP'
@@ -354,7 +341,7 @@ show_summary() {
     log " PRÓXIMOS PASSOS:"
     if ! $INSTALL_AAPANEL; then
         log "  1. Instale o aaPanel:"
-        log "     curl -ksSO ${AAPANEL_INSTALL_URL} && bash install_panel_en.sh aapanel"
+        log "     curl -fsSLO ${AAPANEL_INSTALL_URL} && bash install_panel_en.sh aapanel"
     fi
     log "  2. Acesse o painel pela URL/usuário/senha exibidos no fim da instalação."
     log "  3. Em App Store: instale Linux Tools, Redis, Mail Server."
@@ -382,6 +369,8 @@ main() {
     configure_kernel
     configure_limits
     disable_selinux
+    configure_firewall
+    check_port_25_outbound
     check_hostname_fqdn
     configure_bash_prompt
 

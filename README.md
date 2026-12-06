@@ -1,116 +1,169 @@
-<div align="center">
- 
-### **Thinwork** — Tecnologia • DevOps • Consultoria • Desenvolvimento
- 
-[![Site](https://img.shields.io/badge/🌐_Site-www.thinwork.com.br-0078D4?style=flat-square)](https://www.thinwork.com.br)
-[![Email](https://img.shields.io/badge/📧_Contato-ti@thinwork.com.br-D44638?style=flat-square)](mailto:ti@thinwork.com.br)
-[![Cloud](https://img.shields.io/badge/Cloud-Azure_|_AWS_|_OpenShift-FF9900?style=flat-square&logo=amazonaws&logoColor=white)](#)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-escuro.svg">
+  <img alt="Thinwork start: scripts de preparação para Ubuntu 24.04 LTS" src="docs/img/banner-claro.svg" width="100%">
+</picture>
 
-### 🐧 Ubuntu 24 Server LTS — Terminal Toolkit
+<p align="center">
+  <b>Scripts para deixar um Ubuntu 24.04 LTS pronto para trabalhar.</b><br>
+  Ferramentas de terminal, locale pt-BR, fuso de São Paulo, shell moderno e agendadores, com um comando.
+</p>
 
-[![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04_LTS-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
-[![Shell](https://img.shields.io/badge/Shell-Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
-[![License](https://img.shields.io/badge/License-Open_Source-3DA639?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://opensource.org/)
-[![DevOps](https://img.shields.io/badge/DevOps-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#)
- 
-</div>
+<p align="center">
+  <a href="#scripts"><img alt="Ver scripts" src="https://img.shields.io/badge/Ver_scripts-0f766e?style=for-the-badge"></a>
+  <a href="mailto:ti@thinwork.com.br?subject=Ambiente%20Linux"><img alt="Falar com a Thinwork" src="https://img.shields.io/badge/Falar_com_a_Thinwork-57606a?style=for-the-badge"></a>
+</p>
 
- 
- ## ⚠️ Aviso Importante
+<p align="center">
+  <a href="#scripts">Scripts</a> ·
+  <a href="#instalação">Instalação</a> ·
+  <a href="#o-que-cada-script-faz">O que cada script faz</a> ·
+  <a href="#segurança-básica-para-uma-vps">Segurança</a> ·
+  <a href="#contribua">Contribua</a>
+</p>
 
- | 🔒 **Uso interno** | 🚫 **Sem hardening web** | 🤝 **Suporte disponível** |
- |:---:|:---:|:---:|
- | Destinado a **Servidor / VPS interno** | **Não aplica** regras de segurança para máquinas expostas à internet pública | Precisa de ajuda para montar seu ambiente? **[Entre em contato](mailto:ti@thinwork.com.br)** |
+<p align="center">
+  <img alt="Ubuntu 24.04 LTS" src="https://img.shields.io/badge/Ubuntu-24.04_LTS-E95420?logo=ubuntu&logoColor=white">
+  <img alt="Bash" src="https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnubash&logoColor=white">
+  <a href="LICENSE"><img alt="Licença Apache-2.0" src="https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-blue"></a>
+</p>
 
- Para ambientes **expostos à web**, é necessário aplicar hardening adicional: firewall (UFW/iptables), `fail2ban`, SSH com chaves, atualizações automáticas, monitoramento e auditoria. Consulte a Thinwork para projetos em **Azure**, **Red Hat OpenShift** e **AWS**.
- 
- 
-## 📦 Pacotes 
- 
-### 🖥️ Ferramentas de sistema e administração
- 
-| Pacote | Ícone | Categoria | Descrição |
-|---|:---:|---|---|
-| `sudo` | 🔐 | Privilégios | Executa comandos como super‑usuário (`root`) com auditoria. |
-| `nano` | ✏️ | Editor | Editor de texto simples, amigável para iniciantes. |
-| `helix` | ✏️ | Editor | Editor de texto , post-modern text  |
-| `tilde` | ✏️ | Editor | Editor de texto , editor for the console/terminal |
-| `htop` | 📊 | Monitoramento | Visão interativa de processos, CPU, memória e swap. |
-| `glances` | 📊 | Monitoramento | ( sudo glances -w ) processos, CPU, memória e swap. |
-| `neofetch` | 🎯 | Info | Exibe informações do sistema com arte ASCII estilizada. |
-| `mc` | 📂 | Arquivos | Midnight Commander — gerenciador de arquivos em modo texto (estilo Norton). |
-| `lfm` | 📂 | Arquivos | Last File Manager |
-| `tmux` | 🪟 | Sessões | Multiplexador de terminal: múltiplas sessões, janelas e splits persistentes. |
-| `tar` | 🗜️ | Compactação | Empacota e compacta arquivos `.tar`, `.tar.gz`, `.tar.bz2`. |
-| `zip` / `unzip` | 📦 | Compactação | Cria e extrai arquivos `.zip` (compatível com Windows). |
-| `rpm` | 🎁 | Pacotes | Manipula pacotes `.rpm` (útil em ambientes híbridos RHEL/CentOS). |
-| `git` | 🔀 | Versionamento | Controle de versão distribuído — base do GitHub/GitLab. |
-| `jq` | 🧩 | JSON | Processador de JSON na linha de comando — essencial para APIs. |
-| `dialog` | 🧱 | UI | Cria menus e interfaces TUI em scripts shell. |
-| `cpu-checker` | ⚙️ | Hardware | Verifica suporte a virtualização (KVM/VT‑x/AMD‑V). (  sudo kvm-ok  ) |
- 
-### 🌐 Rede e conectividade
- 
-| Pacote | Ícone | Descrição |
-|---|:---:|---|
-| `curl` | 🔗 | Cliente HTTP/HTTPS/FTP — testa APIs, baixa arquivos e debug de requisições. |
-| `wget` | ⬇️ | Download recursivo de arquivos e sites via HTTP/HTTPS/FTP. |
-| `rsync` | 🔄 | Sincronização incremental e eficiente de arquivos local ↔ remoto. |
-| `iputils-ping` | 🏓 | Comando `ping` — diagnóstico básico de conectividade ICMP. |
-| `openssl` | 🔒 | Criptografia, geração de certificados SSL/TLS, hashes e chaves. |
-| `tcpdump` | 🧱 | é ideal para capturar tráfego no terminal e salvar em um arquivo para análise posterior. |
-| `wireshark` | 🧱 | capturar tráfego no terminal - https://www.wireshark.org/docs/wsug_html_chunked/ChCustCommandLine.html |
+> [!WARNING]
+> **Para servidores internos.** Os scripts preparam o ambiente, mas não fazem o *hardening* completo de uma máquina exposta à internet. Para isso, veja [Segurança básica para uma VPS](#segurança-básica-para-uma-vps) ou [fale com a Thinwork](mailto:ti@thinwork.com.br).
 
-### 🛡️ Segurança e utilitários do sistema
- 
-| Pacote | Ícone | Descrição |
-|---|:---:|---|
-| `apt-utils` | 🧰 | Utilitários extras do APT (`apt-extracttemplates`, `apt-sortpkgs`). |
-| `apache2-utils` | 🌐 | Ferramentas HTTP: `ab` (benchmark), `htpasswd` (auth básica), `htdigest`. |
-| `ufw` | 🧱 | firewall manager for Ubuntu is UFW - https://help.ubuntu.com/community/UFW |
+## Scripts
 
----
- 
-## 💻 Instalação
- 
-### Pré‑requisitos
- 
+| Script | Para quê | Executar como |
+|---|---|---|
+| [`ubuntu.sh`](ubuntu.sh) | Estação ou servidor de desenvolvimento: ferramentas de terminal, locale pt-BR, fuso, prompt e utilitários Docker. | `sudo` |
+| [`vpsubuntu24.sh`](vpsubuntu24.sh) | VPS que vai receber o **aaPanel** com servidor de e-mail: limpa conflitos, ajusta kernel e firewall. | `sudo` |
+| [`setup-zsh.sh`](setup-zsh.sh) | Zsh + Oh My Zsh + Powerlevel10k + plugins. Idempotente. | seu usuário (sem `sudo`) |
+| [`jobstart.sh`](jobstart.sh) | Agendadores em `/etc/cron.*` (de 1 minuto a mensal e por dia da semana). | `sudo` |
+
+## Instalação
+
+Antes de qualquer `curl | bash`, **leia o script**. Baixe, revise e só então execute:
+
 ```bash
-# Atualize a lista de pacotes e o sistema antes de instalar
-sudo apt update && sudo apt upgrade -y
+curl -fsSLO https://raw.githubusercontent.com/thinwrok/start/main/ubuntu.sh
+less ubuntu.sh
+sudo bash ubuntu.sh
 ```
 
+Execução direta, depois de revisar:
 
-### Método — Script automatizado Thinwork *(rápido)*
- 
 ```bash
-curl -fsSL https://thinwork.com.br/dev/ubuntu.sh | sudo bash
+# Ferramentas de desenvolvimento
+curl -fsSL https://raw.githubusercontent.com/thinwrok/start/main/ubuntu.sh | sudo bash
+
+# VPS para aaPanel (sem instalar o painel)
+curl -fsSL https://raw.githubusercontent.com/thinwrok/start/main/vpsubuntu24.sh | sudo bash
+
+# VPS para aaPanel, já instalando o painel
+curl -fsSL https://raw.githubusercontent.com/thinwrok/start/main/vpsubuntu24.sh | sudo bash -s -- --install-aapanel
+
+# Zsh com Powerlevel10k (no seu usuário)
+curl -fsSL https://raw.githubusercontent.com/thinwrok/start/main/setup-zsh.sh | bash
+
+# Agendadores cron
+curl -fsSL https://raw.githubusercontent.com/thinwrok/start/main/jobstart.sh | sudo bash
 ```
 
+## O que cada script faz
 
-> ⚠️ **Boa prática de segurança:** antes de executar `curl | bash`, **inspecione o conteúdo do script**:
-> ```bash
-> curl -fsSL https://thinwork.com.br/dev/ubuntu.sh -o ubuntu.sh
-> less ubuntu.sh        # revisar
-> sudo bash ubuntu.sh   # executar após validar
-> ```
+### `ubuntu.sh`: ambiente de desenvolvimento
 
+- Atualiza o sistema e instala as ferramentas abaixo.
+- Configura locale `pt_BR.UTF-8` e fuso `America/Sao_Paulo`.
+- Ajusta o prompt colorido e `ls` com cores no `~/.bashrc`.
+- Cria regras no UFW para 22, 80, 443, 3000 e 8080 (não liga o firewall).
+- Instala [lazydocker](https://github.com/jesseduffield/lazydocker) e [ctop](https://github.com/bcicen/ctop) e abre o [oxker](https://github.com/mrjackwills/oxker) (esses três exigem Docker instalado).
 
-
-
-## 📞 Suporte
- 
-| Canal | Contato |
+| Categoria | Pacotes |
 |---|---|
-| 🌐 **Site** | [www.thinwork.com.br](https://www.thinwork.com.br) |
-| 📧 **E‑mail** | [ti@thinwork.com.br](mailto:ti@thinwork.com.br) |
-| 🛠️ **Serviços** | DevOps • Consultoria • Desenvolvimento • Cloud |
-| ☁️ **Plataformas** | Azure • AWS • Red Hat OpenShift |
- 
----
- 
-<div align="center">
-*Made with ❤️ by **Thinwork** — Tecnologia que conecta.*
- 
-</div>
- 
+| Editores | `nano`, `tilde` |
+| Monitoramento | `htop`, `btop`, `glances`, `ncdu` |
+| Arquivos e sessões | `mc`, `lfm`, `tmux`, `fish`, `tar`, `zip`/`unzip`, `rsync` |
+| Rede | `curl`, `wget`, `iputils-ping`, `tcpdump`, `openssl`, `swaks` |
+| Utilitários | `git`, `jq`, `dialog`, `rpm`, `cpu-checker`, `apt-utils`, `apache2-utils` |
+
+### `vpsubuntu24.sh`: VPS para aaPanel e e-mail
+
+> [!CAUTION]
+> Este script **remove** Apache, Nginx, MySQL/MariaDB, PHP, Postfix, Exim, Sendmail e Dovecot instalados pelo sistema e **reinicia o UFW** com regras novas. Use em uma VPS recém-criada, nunca em um servidor que já está em uso.
+
+- Confere se é Ubuntu, se roda como root e avisa se há menos de 1 GB de RAM ou 10 GB de disco.
+- Atualiza o sistema, remove os conflitos acima e instala utilitários, `ufw`, `fail2ban` e `unattended-upgrades`.
+- Configura locale pt-BR, fuso de São Paulo, ajustes de kernel (`sysctl`) e limites de arquivos abertos.
+- Liga o firewall com entrada bloqueada por padrão e libera: SSH (22 e a porta configurada no `sshd`, se for outra), HTTP/HTTPS (80/443), aaPanel (8888), FTP (21 e 39000-40000) e e-mail (25, 465, 587, 110, 995, 143, 993).
+- Testa a saída pela porta 25 (muitos provedores bloqueiam) e confere o hostname (FQDN), importantes para o servidor de e-mail.
+- Grava o log em `/var/log/vpsubuntu24.log`.
+- Com `--install-aapanel`, baixa e executa o instalador oficial do aaPanel.
+
+### `setup-zsh.sh`: shell moderno
+
+Instala Zsh, Oh My Zsh e o tema Powerlevel10k, com os plugins `git`, `docker`, `docker-compose`, `sudo`, `history`, `zsh-autosuggestions`, `zsh-syntax-highlighting` e `zsh-completions`, e define o Zsh como shell padrão. Pode ser executado mais de uma vez. Não rode como root.
+
+### `jobstart.sh`: agendadores cron
+
+Cria as pastas `/etc/cron.1min`, `cron.5min`, `cron.10min`, `cron.15min`, `cron.30min`, `cron.hourly`, `cron.daily`, `cron.weekly`, `cron.monthly` e uma por dia da semana. Coloque um script executável na pasta e ele roda no intervalo dela.
+
+> [!WARNING]
+> O script **substitui o `/etc/crontab` inteiro**. Se você já tem entradas nele, faça uma cópia antes (`sudo cp /etc/crontab /etc/crontab.bak`).
+
+## Segurança básica para uma VPS
+
+Passos mínimos para uma máquina com acesso remoto liberado. Troque `SEU_USUARIO` e `IP_DO_SERVIDOR` pelos seus valores.
+
+**1. Usuário administrador e chave SSH**
+
+```bash
+# No servidor (como root)
+apt update && apt upgrade -y
+adduser SEU_USUARIO
+usermod -aG sudo SEU_USUARIO
+
+# Na sua máquina
+ssh-keygen -t ed25519 -C "seu-email@exemplo.com"
+ssh-copy-id -i ~/.ssh/id_ed25519.pub SEU_USUARIO@IP_DO_SERVIDOR
+ssh SEU_USUARIO@IP_DO_SERVIDOR
+```
+
+**2. SSH sem senha e sem root** (em `/etc/ssh/sshd_config`)
+
+```text
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+```
+
+```bash
+sudo systemctl restart ssh   # teste o login com chave em outra janela antes de fechar a atual
+```
+
+**3. Firewall, Fail2Ban e atualizações automáticas**
+
+```bash
+sudo apt install -y ufw fail2ban unattended-upgrades
+sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo systemctl enable --now fail2ban
+sudo dpkg-reconfigure unattended-upgrades
+```
+
+Acompanhe tentativas de acesso com `sudo tail -f /var/log/auth.log`.
+
+## Contribua
+
+Melhorias, correções e novos scripts são bem-vindos. Leia o [guia de contribuição](https://github.com/thinwrok/.github/blob/main/CONTRIBUTING.md). Vulnerabilidades seguem a [política de segurança](https://github.com/thinwrok/.github/blob/main/SECURITY.md), nunca por *issue* pública.
+
+Quem contribui aparece em [Contributors](https://github.com/thinwrok/start/graphs/contributors).
+
+## Licença
+
+[Apache-2.0](LICENSE).
+
+## Sobre a Thinwork
+
+A [Thinwork](https://thinwork.com.br) faz engenharia de software desde 2007, em São Paulo: DevOps, consultoria e desenvolvimento, com os produtos [dbSlice](https://dbslice.net), [gateTK](https://gatetk.com) e [ZeroDLQ](https://zerodlq.com). Precisa montar um ambiente? Escreva para [ti@thinwork.com.br](mailto:ti@thinwork.com.br).
